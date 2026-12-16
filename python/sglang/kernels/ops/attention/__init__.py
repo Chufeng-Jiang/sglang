@@ -81,6 +81,12 @@ for _mod, _fn in _TRITON_KERNELS:
     _register_op(f"attention.{_fn}", KernelBackend.TRITON, module=_mod)
 del _mod, _fn
 
+_register_op(
+    "attention.kvarn_attention",
+    KernelBackend.TRITON,
+    module="kvarn",
+    capabilities=frozenset({CapabilityRequirement.cuda(min_sm=(8, 0))}),
+)
 _register_op("attention.qk_norm_rope", KernelBackend.JIT, capabilities=CUDA_ONLY)
 _register_op("attention.dcp_push_combine", KernelBackend.JIT, capabilities=CUDA_ONLY)
 
